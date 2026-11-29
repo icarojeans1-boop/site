@@ -1,6 +1,14 @@
 {
  "fotos": [
   {
+   "img": "img/galeria/2026-11-29_1.jpg",
+   "data": "2026-11-29",
+   "tema": "",
+   "link": "",
+   "g": "todos",
+   "cat": ""
+  },
+  {
    "img": "img/galeria/2026-11-28_8.jpg",
    "data": "2026-11-28",
    "tema": "",
