@@ -1,6 +1,38 @@
 {
  "fotos": [
   {
+   "img": "img/galeria/2026-12-02_4.jpg",
+   "data": "2026-12-02",
+   "tema": "",
+   "link": "",
+   "g": "todos",
+   "cat": ""
+  },
+  {
+   "img": "img/galeria/2026-12-02_3.jpg",
+   "data": "2026-12-02",
+   "tema": "",
+   "link": "",
+   "g": "todos",
+   "cat": ""
+  },
+  {
+   "img": "img/galeria/2026-12-02_2.jpg",
+   "data": "2026-12-02",
+   "tema": "",
+   "link": "",
+   "g": "todos",
+   "cat": ""
+  },
+  {
+   "img": "img/galeria/2026-12-02_1.jpg",
+   "data": "2026-12-02",
+   "tema": "",
+   "link": "",
+   "g": "todos",
+   "cat": ""
+  },
+  {
    "img": "img/galeria/2026-11-30_5.jpg",
    "data": "2026-11-30",
    "tema": "",
