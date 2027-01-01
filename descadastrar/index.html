@@ -54,7 +54,7 @@ p{margin:0 0 26px;color:#5b6476;font-size:16.5px}
 <script>
 (function(){
   var q=new URLSearchParams(location.search), c=(q.get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);
-  var REGISTRO=''; /* endereço do registro dos descadastros (preenchido à parte) */
+  var REGISTRO='https://docs.google.com/forms/d/e/1FAIpQLSc27UNHtZhPm4CSjnREnkouhsKvA8o8gJR4y6Y97MyCUxFX-A/formResponse';
   function feito(){document.getElementById('pergunta').hidden=true;document.getElementById('feito').hidden=false;document.title='Descadastrado com sucesso | Ícaro Jeans';}
   if(q.get('ok')==='1'){feito();return;}
   document.getElementById('confirmar').addEventListener('click',function(){
@@ -62,7 +62,7 @@ p{margin:0 0 26px;color:#5b6476;font-size:16.5px}
     try{dataLayer.push({event:'descadastro_email',codigo:c});}catch(e){}
     var ir=function(){location.replace('/descadastrar/?ok=1&c='+encodeURIComponent(c));};
     if(REGISTRO){
-      try{fetch(REGISTRO.replace('{c}',encodeURIComponent(c)),{method:'POST',mode:'no-cors',keepalive:true}).then(ir,ir);setTimeout(ir,1500);}catch(e){ir();}
+      try{fetch(REGISTRO,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'entry.1142600153='+encodeURIComponent(c||'sem-codigo')}).then(ir,ir);setTimeout(ir,2500);}catch(e){ir();}
     }else{ir();}
   });
 })();
