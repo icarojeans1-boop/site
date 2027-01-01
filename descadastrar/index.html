@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PKDPH9BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>E-mails da Ícaro Jeans</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;
+ background:linear-gradient(170deg,#081F45 0%,#123F7E 40%,#2F7CC4 78%,#8CC4EC 100%) fixed;color:#fff;
+ font:400 18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+.logo{display:block;width:150px;aspect-ratio:802/239;background:#fff;-webkit-mask:url(/img/logo.png) center/contain no-repeat;mask:url(/img/logo.png) center/contain no-repeat;margin:0 auto 44px}
+.cartao{width:100%;max-width:440px;background:#fff;color:#0c1630;border-radius:24px;padding:40px 28px 32px;box-shadow:0 24px 60px rgba(4,16,40,.35)}
+h1{margin:0 0 10px;font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0 0 26px;color:#5b6476;font-size:16.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:#0B2E5C;color:#fff;
+ font:600 17px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:active{opacity:.85}
+.sec{display:inline-block;margin-top:18px;color:#5b6476;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ok{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:#E8F1FB;display:flex;align-items:center;justify-content:center}
+.ok svg{width:30px;height:30px}
+.rodape{margin-top:30px;font-size:14px;color:rgba(255,255,255,.85);font-style:italic}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="logo" href="/" aria-label="Ícaro Jeans"></a>
+<main class="cartao">
+  <section id="pergunta">
+    <h1>Não quer mais receber nossos e-mails?</h1>
+    <p>Sem problema. É só confirmar e a gente para de enviar.</p>
+    <button class="btn" id="confirmar" type="button">Confirmar descadastro</button>
+    <a class="sec" href="/">Quero continuar recebendo</a>
+  </section>
+  <section id="feito" hidden>
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Descadastrado com sucesso.</h1>
+    <p>Você não vai mais receber e-mails da Ícaro Jeans. Obrigado por ter estado com a gente.</p>
+    <a class="btn" href="/">Ir para o site</a>
+  </section>
+</main>
+<div class="rodape">Ícaro Jeans, sempre com você.</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), c=(q.get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);
+  var REGISTRO=''; /* endereço do registro dos descadastros (preenchido à parte) */
+  function feito(){document.getElementById('pergunta').hidden=true;document.getElementById('feito').hidden=false;document.title='Descadastrado com sucesso | Ícaro Jeans';}
+  if(q.get('ok')==='1'){feito();return;}
+  document.getElementById('confirmar').addEventListener('click',function(){
+    this.disabled=true;
+    try{dataLayer.push({event:'descadastro_email',codigo:c});}catch(e){}
+    var ir=function(){location.replace('/descadastrar/?ok=1&c='+encodeURIComponent(c));};
+    if(REGISTRO){
+      try{fetch(REGISTRO.replace('{c}',encodeURIComponent(c)),{method:'POST',mode:'no-cors',keepalive:true}).then(ir,ir);setTimeout(ir,1500);}catch(e){ir();}
+    }else{ir();}
+  });
+})();
+</script>
+</body>
+</html>
